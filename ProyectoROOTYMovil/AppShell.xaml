@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell x:Class="ProyectoROOTYMovil.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:pages="clr-namespace:ProyectoROOTYMovil"
+       Shell.FlyoutBehavior="Disabled"
+       Shell.BackgroundColor="White"
+       Shell.TitleColor="{StaticResource PrimarioOscuro}"
+       Shell.ForegroundColor="{StaticResource Primario}"
+       Shell.TabBarBackgroundColor="White"
+       Shell.TabBarTitleColor="{StaticResource Primario}"
+       Shell.TabBarUnselectedColor="#78909c">
+
+    <!-- Pantallas sin barra (antes de iniciar sesión) -->
+    <ShellContent Route="Login" ContentTemplate="{DataTemplate pages:LoginPage}"
+                  Shell.NavBarIsVisible="False" Shell.TabBarIsVisible="False" />
+    <ShellContent Route="Registro" ContentTemplate="{DataTemplate pages:RegistroPage}"
+                  Shell.NavBarIsVisible="False" Shell.TabBarIsVisible="False" />
+
+    <!-- Navegación inferior = la barra de menús de la versión web -->
+    <TabBar Route="App">
+        <ShellContent Route="Menu" Title="Inicio" ContentTemplate="{DataTemplate pages:MenuPrincipalPage}" />
+        <ShellContent Route="Aporte" Title="Aporte" ContentTemplate="{DataTemplate pages:AportePage}" />
+        <ShellContent Route="Recompensas" Title="Canjes" ContentTemplate="{DataTemplate pages:RecompensasPage}" />
+        <ShellContent Route="Perfil" Title="Perfil" ContentTemplate="{DataTemplate pages:PerfilPage}" />
+    </TabBar>
+</Shell>

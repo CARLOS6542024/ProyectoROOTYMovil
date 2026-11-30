@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ProyectoROOTYMovil.RecompensasPage"
+             Title="Canjear Recompensas"
+             BackgroundColor="{StaticResource Fondo}">
+    <Grid>
+        <Grid RowDefinitions="Auto,*">
+
+            <!-- Encabezado y saldo -->
+            <Border Style="{StaticResource Tarjeta}" Margin="12,12,12,4" Padding="14">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <Label Text="Cambia tus puntos por tarjetas digitales. Al canjear recibirás un código QR y un código de canje."
+                           Style="{StaticResource Sub}" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="End">
+                        <Label Text="TUS PUNTOS" Style="{StaticResource Sub}" FontSize="11" HorizontalOptions="End" />
+                        <Label x:Name="SaldoLabel" Text="0 pts" FontSize="20" FontAttributes="Bold"
+                               TextColor="{StaticResource PrimarioOscuro}" HorizontalOptions="End" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Cuadrícula de tarjetas (2 columnas en móvil) -->
+            <CollectionView x:Name="ListaRecompensas" Grid.Row="1" Margin="8,4">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" Span="2" VerticalItemSpacing="10" HorizontalItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Tarjeta}" Padding="10">
+                            <VerticalStackLayout Spacing="8">
+                                <Border BackgroundColor="#fef3c7" StrokeThickness="0" StrokeShape="RoundRectangle 14"
+                                        Padding="10,3" HorizontalOptions="Start">
+                                    <Label Text="{Binding CostoTexto}" TextColor="#b45309" FontAttributes="Bold" FontSize="13" />
+                                </Border>
+                                <Border BackgroundColor="#f8fafc" Stroke="#eef2f0" StrokeShape="RoundRectangle 10" HeightRequest="80" Padding="4">
+                                    <Image Source="{Binding ImagenUrl}" Aspect="AspectFit" />
+                                </Border>
+                                <Label Text="{Binding Titulo}" FontAttributes="Bold" FontSize="14" TextColor="#1e293b"
+                                       MaxLines="2" LineBreakMode="TailTruncation" />
+                                <Label Text="{Binding Descripcion}" Style="{StaticResource Sub}" FontSize="11"
+                                       MaxLines="3" LineBreakMode="TailTruncation" />
+                                <Button Text="{Binding TextoBoton}" IsEnabled="{Binding PuedeCanjear}"
+                                        Style="{StaticResource BotonPrimario}" HeightRequest="40" FontSize="12"
+                                        Clicked="OnCanjear" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <!-- Ventana flotante del QR (canje exitoso) -->
+        <Grid x:Name="OverlayQr" IsVisible="False" BackgroundColor="#8C0F172A" Padding="24">
+            <Border Style="{StaticResource Tarjeta}" VerticalOptions="Center" Padding="22">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="🎉" FontSize="38" HorizontalOptions="Center" />
+                    <Label x:Name="TituloQr" Text="¡Canje exitoso!" FontSize="20" FontAttributes="Bold"
+                           TextColor="{StaticResource PrimarioOscuro}" HorizontalTextAlignment="Center" />
+                    <Label Text="Escanea el código QR para ir al sitio de la tarjeta." Style="{StaticResource Sub}"
+                           HorizontalTextAlignment="Center" />
+                    <Border BackgroundColor="#f4fbf7" Stroke="{StaticResource Primario}" StrokeShape="RoundRectangle 14"
+                            Padding="10" HorizontalOptions="Center">
+                        <Image x:Name="QrImage" WidthRequest="180" HeightRequest="180" />
+                    </Border>
+                    <Label Text="TU CÓDIGO DE CANJE" Style="{StaticResource Sub}" FontSize="11" HorizontalOptions="Center" />
+                    <Label x:Name="CodigoQr" FontFamily="monospace" FontSize="16" FontAttributes="Bold"
+                           TextColor="{StaticResource PrimarioOscuro}" HorizontalOptions="Center" />
+                    <Button Text="Abrir sitio de la tarjeta" Style="{StaticResource BotonSecundario}" Clicked="OnAbrirSitio" />
+                    <Button Text="Listo" Style="{StaticResource BotonPrimario}" Clicked="OnListo" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

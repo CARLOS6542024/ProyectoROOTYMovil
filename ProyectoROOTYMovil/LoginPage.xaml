@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ProyectoROOTYMovil.LoginPage"
+             Title="Iniciar Sesión"
+             BackgroundColor="{StaticResource Fondo}">
+    <ScrollView>
+        <VerticalStackLayout VerticalOptions="Center" Padding="24" Spacing="18">
+            <Label Text="🌱 Rooty" FontSize="40" FontAttributes="Bold"
+                   TextColor="{StaticResource PrimarioOscuro}" HorizontalOptions="Center" />
+            <Label Text="Recicla, acumula puntos y canjea recompensas" Style="{StaticResource Sub}"
+                   HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Iniciar Sesión" FontSize="22" FontAttributes="Bold"
+                           TextColor="{StaticResource Primario}" />
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Correo Electrónico" Style="{StaticResource Etiqueta}" />
+                        <Entry x:Name="CorreoEntry" Keyboard="Email" Placeholder="correo@ejemplo.com" MaxLength="100" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Contraseña" Style="{StaticResource Etiqueta}" />
+                        <Entry x:Name="PasswordEntry" IsPassword="True" Placeholder="••••••••" MaxLength="64"
+                               Completed="OnIngresar" />
+                    </VerticalStackLayout>
+
+                    <Label x:Name="ErrorLabel" TextColor="#c62828" FontAttributes="Bold" IsVisible="False" />
+
+                    <Button x:Name="IngresarBtn" Text="Ingresar" Style="{StaticResource BotonPrimario}" Clicked="OnIngresar" />
+                    <Button Text="¿No tienes cuenta? Regístrate aquí" Style="{StaticResource BotonTexto}" Clicked="OnIrRegistro" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ProyectoROOTYMovil.RegistroPage"
+             Title="Registro"
+             BackgroundColor="{StaticResource Fondo}">
+    <ScrollView>
+        <VerticalStackLayout VerticalOptions="Center" Padding="24" Spacing="18">
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Crear Cuenta" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource Primario}" />
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Nombre Completo" Style="{StaticResource Etiqueta}" />
+                        <Entry x:Name="NombreEntry" Placeholder="Tu nombre" MaxLength="100" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Correo Electrónico" Style="{StaticResource Etiqueta}" />
+                        <Entry x:Name="CorreoEntry" Keyboard="Email" Placeholder="nombre@gmail.com" MaxLength="100" />
+                        <Label Text="Debe incluir @ y un dominio, por ejemplo gmail.com" Style="{StaticResource Sub}" FontSize="12" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Contraseña" Style="{StaticResource Etiqueta}" />
+                        <Entry x:Name="PasswordEntry" IsPassword="True" Placeholder="••••••••" MaxLength="64"
+                               TextChanged="OnPasswordCambio" />
+                        <Label x:Name="ReqLargo" FontSize="12" />
+                        <Label x:Name="ReqMayuscula" FontSize="12" />
+                        <Label x:Name="ReqMinuscula" FontSize="12" />
+                        <Label x:Name="ReqNumero" FontSize="12" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Confirmar Contraseña" Style="{StaticResource Etiqueta}" />
+                        <Entry x:Name="ConfirmarEntry" IsPassword="True" Placeholder="••••••••" MaxLength="64"
+                               TextChanged="OnPasswordCambio" />
+                        <Label x:Name="AvisoCoincidencia" FontSize="12" />
+                    </VerticalStackLayout>
+
+                    <Label x:Name="ErrorLabel" TextColor="#c62828" FontAttributes="Bold" IsVisible="False" />
+
+                    <Button x:Name="RegistrarBtn" Text="Registrarse" Style="{StaticResource BotonPrimario}" Clicked="OnRegistrar" />
+                    <Button Text="¿Ya tienes cuenta? Inicia Sesión" Style="{StaticResource BotonTexto}" Clicked="OnIrLogin" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

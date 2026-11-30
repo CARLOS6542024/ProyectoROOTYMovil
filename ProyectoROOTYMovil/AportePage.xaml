@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ProyectoROOTYMovil.AportePage"
+             Title="Agregar Aporte"
+             BackgroundColor="{StaticResource Fondo}">
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Indicador de pasos -->
+        <Label x:Name="PasoLabel" Text="Paso 1 de 3 · Elige el centro de acopio" FontAttributes="Bold"
+               TextColor="{StaticResource PrimarioOscuro}" BackgroundColor="{StaticResource Suave}" Padding="16,10" />
+
+        <!-- ============ PASO 1: MAPA Y LISTA ============ -->
+        <Grid x:Name="Paso1" Grid.Row="1" RowDefinitions="250,Auto,*" RowSpacing="10" Padding="12">
+            <Border Padding="0" StrokeShape="RoundRectangle 12" Stroke="#d5e0da">
+                <WebView x:Name="MapaWebView" Navigating="OnMapaNavigating" />
+            </Border>
+
+            <Border Grid.Row="1" Style="{StaticResource Tarjeta}" Padding="12">
+                <VerticalStackLayout Spacing="6">
+                    <Label x:Name="SeleccionTitulo" Text="Ningún centro seleccionado" FontAttributes="Bold"
+                           TextColor="{StaticResource PrimarioOscuro}" />
+                    <Label x:Name="SeleccionDetalle" Text="Toca un marcador del mapa o un centro de la lista." Style="{StaticResource Sub}" />
+                    <Button x:Name="ContinuarBtn" Text="Continuar con este centro →" IsEnabled="False"
+                            Style="{StaticResource BotonPrimario}" Clicked="OnContinuar" />
+                </VerticalStackLayout>
+            </Border>
+
+            <CollectionView x:Name="ListaPuntos" Grid.Row="2" SelectionMode="Single" SelectionChanged="OnPuntoSeleccionado">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Tarjeta}" Padding="12">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroupList>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="Selected">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor" Value="#f1f8f4" />
+                                                <Setter Property="Stroke" Value="#2e7d32" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateGroupList>
+                            </VisualStateManager.VisualStateGroups>
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                <Border BackgroundColor="{StaticResource Primario}" WidthRequest="28" HeightRequest="28"
+                                        StrokeShape="RoundRectangle 14" StrokeThickness="0" VerticalOptions="Start">
+                                    <Label Text="{Binding Numero}" TextColor="White" FontAttributes="Bold" FontSize="13"
+                                           HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label Text="{Binding NombrePunto}" FontAttributes="Bold" FontSize="14" TextColor="{StaticResource Texto}" />
+                                    <Label Text="{Binding UbicacionDetalle, StringFormat='📍 {0}'}" Style="{StaticResource Sub}" FontSize="12" />
+                                    <Label Text="● Recepción activa de Botellas PET" TextColor="{StaticResource Primario}"
+                                           FontSize="12" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <!-- ============ PASO 2: DETALLE DE LA ENTREGA ============ -->
+        <ScrollView x:Name="Paso2" Grid.Row="1" IsVisible="False">
+            <VerticalStackLayout Padding="16" Spacing="14">
+
+                <Border Style="{StaticResource Tarjeta}" BackgroundColor="#f1f8f4" Stroke="#c8e6c9">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="✓ CENTRO DE ACOPIO SELECCIONADO" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource Primario}" />
+                        <Label x:Name="TituloPaso2" FontAttributes="Bold" FontSize="16" TextColor="{StaticResource PrimarioOscuro}" />
+                        <Label x:Name="DireccionPaso2" Style="{StaticResource Sub}" />
+                        <Button Text="← Cambiar ubicación" Style="{StaticResource BotonSecundario}" Clicked="OnCambiarCentro" Margin="0,6,0,0" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Tarjeta}">
+                    <VerticalStackLayout Spacing="14">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Material Reciclado" Style="{StaticResource Etiqueta}" />
+                            <Picker x:Name="MaterialPicker" Title="-- Selecciona el material --" ItemDisplayBinding="{Binding Etiqueta}"
+                                    SelectedIndexChanged="OnCalcular" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Peso entregado (en Kilogramos)" Style="{StaticResource Etiqueta}" />
+                            <Entry x:Name="PesoEntry" Keyboard="Numeric" Placeholder="Ej. 2.5" MaxLength="7" TextChanged="OnCalcular" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Fecha de entrega del material" Style="{StaticResource Etiqueta}" />
+                            <DatePicker x:Name="FechaPicker" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Folio del comprobante del centro de acopio" Style="{StaticResource Etiqueta}" />
+                            <Entry x:Name="FolioEntry" Placeholder="Ej. ROOTY-4821-9F3A" MaxLength="20" TextChanged="OnFolioCambio" />
+                            <Label x:Name="FolioEstado" FontSize="12" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Tarjeta}" BackgroundColor="#f4fbf7" Stroke="{StaticResource Primario}" StrokeDashArray="4,3">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Vista previa de tu aporte" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource PrimarioOscuro}" />
+                        <Label Text="Así impactará esta entrega en tu cuenta:" Style="{StaticResource Sub}" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Border Style="{StaticResource Tarjeta}" Padding="10">
+                                <VerticalStackLayout HorizontalOptions="Center">
+                                    <Label Text="Puntos a recibir" Style="{StaticResource Sub}" FontSize="12" />
+                                    <Label x:Name="PreviewPuntos" Text="0 pts" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource Primario}" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Grid.Column="1" Style="{StaticResource Tarjeta}" Padding="10">
+                                <VerticalStackLayout HorizontalOptions="Center">
+                                    <Label Text="CO₂ evitado" Style="{StaticResource Sub}" FontSize="12" />
+                                    <Label x:Name="PreviewCo2" Text="0.00 kg" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource Primario}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+                        <Label Text="💡 Si superas una meta de CO₂, tu siguiente nivel de Aliado Rooty se desbloqueará automáticamente al confirmar tu aporte."
+                               Style="{StaticResource Sub}" FontSize="12" />
+                        <Label x:Name="ErrorLabel" TextColor="#b71c1c" FontAttributes="Bold" IsVisible="False" />
+                        <Button x:Name="ConfirmarBtn" Text="Confirmar y Generar Comprobante" Style="{StaticResource BotonPrimario}" Clicked="OnConfirmar" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ============ PASO 3: COMPROBANTE ============ -->
+        <ScrollView x:Name="Paso3" Grid.Row="1" IsVisible="False">
+            <VerticalStackLayout Padding="16" Spacing="14">
+                <Border Style="{StaticResource Tarjeta}" Stroke="#c8e6c9" Padding="22">
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Fill">
+                        <Label Text="🎉" FontSize="48" HorizontalOptions="Center" />
+                        <Label x:Name="ExitoMensaje" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource PrimarioOscuro}"
+                               HorizontalTextAlignment="Center" />
+                        <Label x:Name="ExitoCentro" Style="{StaticResource Sub}" HorizontalTextAlignment="Center" />
+                        <Label x:Name="ExitoFolio" Style="{StaticResource Sub}" HorizontalTextAlignment="Center" />
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,8">
+                            <Border Style="{StaticResource Tarjeta}" BackgroundColor="#f1f8f4" Stroke="#c8e6c9" Padding="10">
+                                <VerticalStackLayout HorizontalOptions="Center">
+                                    <Label Text="Puntos Sumados" Style="{StaticResource Sub}" FontSize="12" />
+                                    <Label x:Name="ExitoPuntos" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource Primario}" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Grid.Column="1" Style="{StaticResource Tarjeta}" BackgroundColor="#f1f8f4" Stroke="#c8e6c9" Padding="10">
+                                <VerticalStackLayout HorizontalOptions="Center">
+                                    <Label Text="CO₂ Evitado" Style="{StaticResource Sub}" FontSize="12" />
+                                    <Label x:Name="ExitoCo2" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource Primario}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+
+                        <Border x:Name="InsigniasBox" IsVisible="False" Style="{StaticResource Tarjeta}" BackgroundColor="#f1f8f4" Stroke="#c8e6c9">
+                            <VerticalStackLayout HorizontalOptions="Center" Spacing="2">
+                                <Label Text="🏅 ¡Nuevo nivel desbloqueado!" Style="{StaticResource Sub}" />
+                                <Label x:Name="ExitoInsignias" FontAttributes="Bold" FontSize="16" TextColor="{StaticResource Primario}"
+                                       HorizontalTextAlignment="Center" />
+                                <Label x:Name="ExitoExtra" Style="{StaticResource Sub}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Button Text="Volver al Menú Principal →" Style="{StaticResource BotonPrimario}" Clicked="OnVolverMenu" />
+                        <Button Text="Agregar otro aporte" Style="{StaticResource BotonSecundario}" Clicked="OnOtroAporte" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

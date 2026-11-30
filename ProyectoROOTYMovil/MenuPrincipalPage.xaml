@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ProyectoROOTYMovil.MenuPrincipalPage"
+             Title="🌱 Rooty"
+             BackgroundColor="{StaticResource Fondo}">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Salir" Clicked="OnSalir" />
+    </ContentPage.ToolbarItems>
+
+    <RefreshView x:Name="Refresco" Refreshing="OnRefrescar">
+        <ScrollView>
+            <VerticalStackLayout Padding="16" Spacing="14">
+
+                <!-- Perfil y rango -->
+                <Border Style="{StaticResource Tarjeta}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Border WidthRequest="52" HeightRequest="52" StrokeShape="RoundRectangle 26"
+                                Stroke="{StaticResource Primario}" StrokeThickness="2" BackgroundColor="{StaticResource Suave}">
+                            <Label x:Name="InicialLabel" Text="R" FontSize="22" FontAttributes="Bold"
+                                   TextColor="{StaticResource PrimarioOscuro}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                            <Label x:Name="SaludoLabel" Text="¡Hola!" FontSize="20" FontAttributes="Bold" TextColor="#1e293b" />
+                            <Label Text="RANGO ACTUAL" Style="{StaticResource Sub}" FontSize="11" />
+                            <Label x:Name="NivelLabel" Text="-" FontAttributes="Bold" TextColor="{StaticResource PrimarioOscuro}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Métricas -->
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                    <Border Style="{StaticResource Tarjeta}" BackgroundColor="{StaticResource Primario}" Stroke="{StaticResource PrimarioOscuro}" Padding="14">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Puntos Disponibles" TextColor="#e8f5e9" FontSize="12" FontAttributes="Bold" />
+                            <Label x:Name="PuntosLabel" Text="0 pts" TextColor="White" FontSize="24" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource Tarjeta}" Padding="14">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="PET Reciclado" Style="{StaticResource Sub}" FontSize="12" FontAttributes="Bold" />
+                            <Label x:Name="KgLabel" Text="0.0 kg" FontSize="24" FontAttributes="Bold" TextColor="#1e293b" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Style="{StaticResource Tarjeta}" Padding="14">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="CO₂ Evitado" Style="{StaticResource Sub}" FontSize="12" FontAttributes="Bold" />
+                            <Label x:Name="Co2Label" Text="0.00 kg" FontSize="24" FontAttributes="Bold" TextColor="#1e293b" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Tarjeta}" Padding="14">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Niveles Desbloqueados" Style="{StaticResource Sub}" FontSize="12" FontAttributes="Bold" />
+                            <Label x:Name="NivelesLabel" Text="0 / 0" FontSize="24" FontAttributes="Bold" TextColor="#1e293b" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- Camino de insignias -->
+                <Border Style="{StaticResource Tarjeta}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Tu camino como Aliado Rooty" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource PrimarioOscuro}" />
+                        <Label Text="Cada nivel se desbloquea al evitar más CO₂ y te da puntos extra." Style="{StaticResource Sub}" />
+                        <VerticalStackLayout x:Name="InsigniasLayout" Margin="0,6,0,0">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="0,8" Opacity="{Binding Opacidad}">
+                                        <Label Text="{Binding Icono}" FontSize="26" VerticalOptions="Center" />
+                                        <VerticalStackLayout Grid.Column="1" Spacing="1">
+                                            <Label Text="{Binding Nombre}" FontAttributes="Bold" TextColor="{StaticResource Texto}" />
+                                            <Label Text="{Binding Descripcion}" Style="{StaticResource Sub}" FontSize="12" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="2" Text="{Binding PuntosTexto}" TextColor="#b45309"
+                                               FontAttributes="Bold" VerticalOptions="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+</ContentPage>
